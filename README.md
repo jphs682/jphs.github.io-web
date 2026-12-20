@@ -59,10 +59,18 @@ A versão do Hugo usada no CI está definida em `.github/workflows/hugo.yml`. O 
 │   ├── categories/             # índice das categorias
 │   ├── docs/                   # documentação técnica
 │   └── licenca/                # política de uso do conteúdo
+├── assets/
+│   ├── css/custom.css          # estilos personalizados
+│   └── jp-cybertech-header.svg # identidade visual do projeto
+├── i18n/
+│   └── pt-br.yaml              # traduções em português
 ├── layouts/
+│   ├── _partials/custom/       # parciais personalizados
+│   ├── blog/single.html        # layout individual dos artigos
 │   └── home.html               # página inicial personalizada
 ├── scripts/                    # validações de conteúdo
-├── static/js/                  # recursos JavaScript
+├── static/js/
+│   └── reading-experience.js   # controles da experiência de leitura
 ├── hugo.yaml                   # configuração do Hugo
 ├── go.mod
 ├── go.sum
@@ -144,7 +152,7 @@ Escreva o artigo abaixo do front matter. Mantenha `draft: true` enquanto estiver
 
 ### Boas práticas
 
-- Prefira nomes de arquivo curtos, sem acentos e com hífens.
+- Para **arquivos novos**, prefira nomes curtos, sem acentos e com hífens. Não renomeie arquivos existentes sem planejar redirecionamentos (`aliases`) para preservar URLs.
 - Escreva uma descrição objetiva para cada publicação.
 - Use categorias abrangentes e consistentes.
 - Use tags para termos mais específicos.
@@ -191,7 +199,15 @@ Antes de publicar alterações estruturais:
 3. Confira links, imagens, metadados e arquivos estáticos.
 4. Verifique o workflow de deploy após o push.
 
-O repositório também contém o validador `scripts/validate_content.py`, usado para verificar aspectos do conteúdo durante o processo de publicação. Consulte o próprio script e o workflow para os comandos exatos.
+O repositório também contém o validador `scripts/validate_content.py`, usado para verificar metadados, taxonomias e links internos do site gerado. Para executá-lo localmente, instale a dependência Python e rode os comandos abaixo na raiz do repositório:
+
+```bash
+python -m pip install PyYAML
+hugo --minify
+SITE_BASE_URL="https://jphs682.github.io/jphs.github.io-web/" python scripts/validate_content.py
+```
+
+O segundo comando gera o site em `public/`; o terceiro valida o conteúdo e os links internos usando a URL-base de produção.
 
 ## Licenciamento
 
