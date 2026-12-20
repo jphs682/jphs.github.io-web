@@ -5,8 +5,8 @@ description: "Entre arquivos, commits e anotações, descobrimos que registrar a
 categories:
   - crônicas
 tags:
-  - memória digital
-  - aprendizagem
+  - memória-digital
+  - aprendizado
   - tecnologia
   - trajetória
 draft: false
