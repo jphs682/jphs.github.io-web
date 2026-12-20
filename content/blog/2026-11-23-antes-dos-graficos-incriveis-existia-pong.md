@@ -7,8 +7,8 @@ categories:
   - linux
 tags:
   - Pong
-  - história dos videogames
-  - jogos no Linux
+  - história-dos-videogames
+  - jogos-no-linux
   - software livre
   - programação
 draft: false
