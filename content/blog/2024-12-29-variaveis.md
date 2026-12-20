@@ -975,7 +975,7 @@ Ele começa a parecer uma máquina contando uma história.
 **Basta saber onde perguntar.**
 
 
-### 📚 Referências Essenciais
+## 📚 Referências Essenciais
 
 ### Documentação Oficial
 1. **GNU Bash Manual**  
