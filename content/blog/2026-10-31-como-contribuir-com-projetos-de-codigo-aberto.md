@@ -8,7 +8,7 @@ categories:
 tags:
   - git
   - github
-  - open-source
+  - código-aberto
   - contribuição
   - programação
 draft: false
