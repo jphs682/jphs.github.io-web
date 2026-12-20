@@ -7,7 +7,7 @@ categories:
 tags:
   - documentação
   - programação
-  - GitHub
+  - github
   - README
   - aprendizado
 draft: false
