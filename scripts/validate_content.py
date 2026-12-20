@@ -60,7 +60,7 @@ def validate_front_matter() -> None:
     for path in posts:
         relative = path.relative_to(ROOT)
         text = path.read_text(encoding="utf-8")
-        match = re.match(r"^---\\s*\\n(.*?)\\n---(?:\\n|$)", text, re.DOTALL)
+        match = re.match(r"^---\s*\n(.*?)\n---(?:\n|$)", text, re.DOTALL)
         if not match:
             fail(f"{relative}: front matter YAML ausente ou delimitadores inválidos.")
             continue
@@ -91,7 +91,7 @@ def validate_front_matter() -> None:
         if parsed_date is None:
             fail(f"{relative}: 'date' precisa ser uma data válida.")
         else:
-            filename_date = re.match(r"^(\\d{4}-\\d{2}-\\d{2})", path.name)
+            filename_date = re.match(r"^(\d{4}-\d{2}-\d{2})", path.name)
             if filename_date:
                 written_date = (
                     parsed_date.date().isoformat()
