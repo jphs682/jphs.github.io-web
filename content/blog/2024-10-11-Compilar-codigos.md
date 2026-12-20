@@ -89,7 +89,7 @@ Ele precisa receber instruções em uma forma que o processador consiga executar
 
 ---
 
-# Então entra o compilador
+## Então entra o compilador
 
 No Linux, podemos utilizar o GCC para compilar programas em C.
 
@@ -142,7 +142,7 @@ Algumas linhas que escrevemos como seres humanos foram transformadas em instruç
 
 ---
 
-# O que aconteceu entre uma coisa e outra?
+## O que aconteceu entre uma coisa e outra?
 
 É fácil imaginar que o compilador simplesmente recebeu:
 
@@ -190,7 +190,7 @@ Cada etapa resolve um problema diferente.
 
 ---
 
-# Primeiro: entender o que foi escrito
+## Primeiro: entender o que foi escrito
 
 Antes de produzir código de máquina, o compilador precisa entender aquilo que recebeu.
 
@@ -218,7 +218,7 @@ Esse é um dos grandes benefícios da compilação:
 
 ---
 
-# A análise léxica: separando as peças
+## A análise léxica: separando as peças
 
 Uma das primeiras etapas conceituais da compilação é a análise léxica.
 
@@ -256,7 +256,7 @@ Para o compilador, é uma das primeiras etapas para transformar texto em uma est
 
 ---
 
-# Depois vem a gramática
+## Depois vem a gramática
 
 Não basta reconhecer as palavras.
 
@@ -280,7 +280,7 @@ O compilador constrói uma representação do programa que permite compreender c
 
 ---
 
-# E então vem o significado
+## E então vem o significado
 
 Agora suponha que escrevamos algo sintaticamente válido:
 
@@ -308,7 +308,7 @@ Ele também precisa fazer sentido dentro das regras da linguagem.
 
 ---
 
-# A transformação começa
+## A transformação começa
 
 Depois de compreender o programa, o compilador pode começar a transformá-lo.
 
@@ -334,7 +334,7 @@ O resultado final precisa estar cada vez mais próximo daquilo que o computador 
 
 ---
 
-# Mas o compilador também pode melhorar o programa
+## Mas o compilador também pode melhorar o programa
 
 Imagine que escrevemos um código que poderia ser executado de maneira mais eficiente.
 
@@ -369,7 +369,7 @@ Mas a ideia geral é simples:
 
 ---
 
-# Ainda falta uma peça
+## Ainda falta uma peça
 
 Existe outra etapa importante.
 
@@ -415,7 +415,7 @@ Agora temos algo que o sistema pode carregar e executar.
 
 ---
 
-# O arquivo executável não é mágico
+## O arquivo executável não é mágico
 
 Depois de:
 
@@ -447,7 +447,7 @@ O sistema sabe como interpretá-lo.
 
 ---
 
-# E então finalmente executamos
+## E então finalmente executamos
 
 Digitamos:
 
@@ -485,7 +485,7 @@ O código ganhou vida.
 
 ---
 
-# E se alguma coisa der errado?
+## E se alguma coisa der errado?
 
 É aqui que o programador começa a conhecer uma das maiores companheiras da profissão:
 
@@ -529,7 +529,7 @@ Depois de algum tempo programando, mensagens que antes pareciam ameaçadoras com
 
 ---
 
-# Compilar também é aprender
+## Compilar também é aprender
 
 Existe uma diferença importante entre escrever código e programar.
 
@@ -545,7 +545,7 @@ Está ajudando a revelar uma diferença entre aquilo que imaginamos ter escrito 
 
 ---
 
-# C não é Java, e nem toda linguagem funciona igual
+## C não é Java, e nem toda linguagem funciona igual
 
 É importante lembrar que “compilar” não significa exatamente a mesma coisa para todas as linguagens.
 
@@ -577,7 +577,7 @@ O importante é entender que existe um processo entre aquilo que o programador e
 
 ---
 
-# Do terminal para o mundo
+## Do terminal para o mundo
 
 Existe algo especial em compilar um programa pelo terminal.
 
@@ -619,7 +619,7 @@ O terminal mostra muitos deles diretamente.
 
 ---
 
-# E isso muda a forma de pensar
+## E isso muda a forma de pensar
 
 Quando você aprende a compilar manualmente, começa a perceber que um programa não nasce pronto.
 
@@ -667,7 +667,7 @@ Aprender essa cadeia é aprender a investigar.
 
 ---
 
-# O pequeno milagre do `gcc`
+## O pequeno milagre do `gcc`
 
 Existe algo quase poético em uma linha como:
 
@@ -697,7 +697,7 @@ Mas não apenas uma tradução.
 
 ---
 
-# Do texto à máquina
+## Do texto à máquina
 
 Talvez essa seja a melhor maneira de enxergar a compilação.
 
@@ -737,7 +737,7 @@ int main() {
 
 ---
 
-# A próxima vez que você compilar um programa
+## A próxima vez que você compilar um programa
 
 Talvez você abra o terminal e execute novamente:
 
