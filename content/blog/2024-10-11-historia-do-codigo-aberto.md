@@ -7,7 +7,7 @@ categories:
   - tecnologia
 tags:
   - GNU
-  - Linux
+  - linux
   - software-livre
   - código-aberto
   - FOSS
