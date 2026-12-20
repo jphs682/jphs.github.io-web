@@ -8,9 +8,9 @@ categories:
 tags:
   - git
   - github
-  - controle-de-versao
-  - repositorio
-  - codigo-aberto
+  - controle-de-versão
+  - repositório
+  - código-aberto
 
 draft: false
 ---
@@ -92,7 +92,7 @@ E é aqui que começa a história.
 
 ---
 
-# Então o que é Git?
+## Então o que é Git?
 
 O **Git é um sistema de controle de versão distribuído**.
 
@@ -142,7 +142,7 @@ Mas ainda não registrou a mudança.
 
 ---
 
-# O primeiro registro
+## O primeiro registro
 
 Agora podemos adicionar o arquivo:
 
@@ -176,7 +176,7 @@ E está tudo funcionando.
 
 ---
 
-# "Mas onde está o GitHub?"
+## "Mas onde está o GitHub?"
 
 Essa é justamente a parte interessante.
 
@@ -209,7 +209,7 @@ São coisas diferentes.
 
 ---
 
-# O Git trabalha localmente
+## O Git trabalha localmente
 
 Uma das ideias mais importantes do Git é que o repositório é distribuído.
 
@@ -255,7 +255,7 @@ Tudo isso pode acontecer sem abrir o navegador.
 
 ---
 
-# Então para que serve o GitHub?
+## Então para que serve o GitHub?
 
 Agora chegamos ao outro lado da história.
 
@@ -283,7 +283,7 @@ O GitHub ajuda pessoas a **compartilhar, colaborar e trabalhar em cima dessa his
 
 ---
 
-# A primeira ponte: `remote`
+## A primeira ponte: `remote`
 
 Depois de criar um repositório no GitHub, podemos ligar o nosso projeto local a ele.
 
@@ -344,7 +344,7 @@ O Git não se importa.
 
 ---
 
-# `push`: levando mudanças para o remoto
+## `push`: levando mudanças para o remoto
 
 Agora suponha que fizemos um commit:
 
@@ -373,7 +373,7 @@ O GitHub é apenas um dos possíveis lugares onde esse repositório remoto pode 
 
 ---
 
-# `pull`: trazendo mudanças
+## `pull`: trazendo mudanças
 
 Agora imagine o contrário.
 
@@ -403,7 +403,7 @@ O GitHub fornece o repositório remoto.
 
 ---
 
-# Git não depende do GitHub
+## Git não depende do GitHub
 
 Essa talvez seja a ideia mais importante deste texto.
 
@@ -437,7 +437,7 @@ Mesmo que nunca exista uma conta no GitHub.
 
 ---
 
-# E GitHub pode trabalhar com outras coisas
+## E GitHub pode trabalhar com outras coisas
 
 O GitHub foi construído em torno do Git, mas ele não é simplesmente "o Git na internet".
 
@@ -472,7 +472,7 @@ Isso é uma camada de colaboração construída ao redor do Git.
 
 ---
 
-# Branch também é Git
+## Branch também é Git
 
 Outro erro comum é pensar que branch é uma função do GitHub.
 
@@ -512,7 +512,7 @@ Mas o conceito de branch pertence ao Git.
 
 ---
 
-# Git é uma ferramenta. GitHub é uma plataforma.
+## Git é uma ferramenta. GitHub é uma plataforma.
 
 Talvez essa seja a maneira mais simples de guardar tudo isso.
 
@@ -550,7 +550,7 @@ Um depende fortemente do outro no fluxo moderno de desenvolvimento, mas eles nã
 
 ---
 
-# E talvez essa confusão seja até compreensível
+## E talvez essa confusão seja até compreensível
 
 O problema é que hoje é muito comum começar a programar através do GitHub.
 
@@ -581,7 +581,7 @@ Quando talvez fosse mais interessante conhecer primeiro a ferramenta que está p
 
 ---
 
-# Uma pequena experiência
+## Uma pequena experiência
 
 Se quiser entender isso de verdade, faça um teste.
 
@@ -648,7 +648,7 @@ Foi apenas você, seu computador e o Git.
 
 ---
 
-# Depois o GitHub entra em cena
+## Depois o GitHub entra em cena
 
 Agora você pode criar um repositório remoto e conectar:
 
@@ -694,7 +694,7 @@ Git + plataforma de hospedagem = fluxo colaborativo
 
 ---
 
-# Existem outros "GitHubs"
+## Existem outros "GitHubs"
 
 E isso fica ainda mais claro quando percebemos que o GitHub não está sozinho.
 
@@ -733,7 +733,7 @@ git merge
 
 ---
 
-# No fim, é uma questão de entender onde cada peça está
+## No fim, é uma questão de entender onde cada peça está
 
 Quando comecei a olhar dessa forma, aquela confusão inicial começou a desaparecer.
 

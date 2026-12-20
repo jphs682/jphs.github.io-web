@@ -10,7 +10,7 @@ tags:
   - criptografia
   - sha256
   - senhas
-  - seguranca
+  - segurança
   - md5
 draft: false
 ---
