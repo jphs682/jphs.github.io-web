@@ -3,8 +3,10 @@
 
 from __future__ import annotations
 
+import os
 import re
 import sys
+import unicodedata
 from datetime import date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -15,13 +17,34 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT_DIR = ROOT / "content" / "blog"
 PUBLIC_DIR = ROOT / "public"
-BASE_URL = ( __import__("os").environ.get("SITE_BASE_URL") or "https://local.test/" ).rstrip("/") + "/"
+BASE_URL = (os.environ.get("SITE_BASE_URL") or "https://local.test/").rstrip("/") + "/"
 BASE_PATH = urlparse(BASE_URL).path.rstrip("/")
 ERRORS: list[str] = []
 
 
 def fail(message: str) -> None:
     ERRORS.append(message)
+
+
+def normalize_taxonomy_term(value: str) -> str:
+    decomposed = unicodedata.normalize("NFD", value)
+    without_accents = "".join(
+        char for char in decomposed if unicodedata.category(char) != "Mn"
+    )
+    return re.sub(r"[-_ ]+", "-", without_accents.casefold())
+
+
+def front_matter_date(value: date | datetime | str) -> date | datetime | None:
+    if isinstance(value, datetime):
+        return value
+    if isinstance(value, date):
+        return value
+    if isinstance(value, str):
+        try:
+            return datetime.fromisoformat(value) if "T" in value else date.fromisoformat(value)
+        except ValueError:
+            return None
+    return None
 
 
 def validate_front_matter() -> None:
@@ -31,10 +54,13 @@ def validate_front_matter() -> None:
         return
 
     required = ("title", "date", "description", "categories", "tags", "draft")
+    taxonomy_terms: dict[str, dict[str, set[str]]] = {"tags": {}, "categories": {}}
+    now = datetime.now().astimezone()
+
     for path in posts:
         relative = path.relative_to(ROOT)
         text = path.read_text(encoding="utf-8")
-        match = re.match(r"^---\s*\n(.*?)\n---(?:\n|$)", text, re.DOTALL)
+        match = re.match(r"^---\\s*\\n(.*?)\\n---(?:\\n|$)", text, re.DOTALL)
         if not match:
             fail(f"{relative}: front matter YAML ausente ou delimitadores inválidos.")
             continue
@@ -59,13 +85,58 @@ def validate_front_matter() -> None:
             fail(f"{relative}: 'description' precisa ser texto.")
         elif isinstance(data.get("description"), str) and not data["description"].strip():
             fail(f"{relative}: 'description' não pode ficar vazia.")
-        if "date" in data and not isinstance(data["date"], (date, datetime, str)):
+
+        raw_date = data.get("date")
+        parsed_date = front_matter_date(raw_date) if isinstance(raw_date, (date, datetime, str)) else None
+        if parsed_date is None:
             fail(f"{relative}: 'date' precisa ser uma data válida.")
+        else:
+            filename_date = re.match(r"^(\\d{4}-\\d{2}-\\d{2})", path.name)
+            if filename_date:
+                written_date = (
+                    parsed_date.date().isoformat()
+                    if isinstance(parsed_date, datetime)
+                    else parsed_date.isoformat()
+                )
+                if filename_date.group(1) != written_date:
+                    fail(
+                        f"{relative}: data do nome do arquivo ({filename_date.group(1)}) "
+                        f"difere da data do front matter ({written_date})."
+                    )
+
+            if data.get("draft") is False:
+                if isinstance(parsed_date, datetime):
+                    comparable = parsed_date.astimezone() if parsed_date.tzinfo else parsed_date.astimezone()
+                    is_future = comparable > now
+                else:
+                    is_future = parsed_date > now.date()
+                if is_future:
+                    fail(f"{relative}: artigo publicado (draft: false) possui data futura.")
+
         if "draft" in data and not isinstance(data["draft"], bool):
             fail(f"{relative}: 'draft' precisa ser true ou false.")
+
         for key in ("categories", "tags"):
-            if key in data and data[key] is not None and not isinstance(data[key], list):
+            values = data.get(key)
+            if values is not None and not isinstance(values, list):
                 fail(f"{relative}: '{key}' precisa ser uma lista YAML.")
+                continue
+            if isinstance(values, list):
+                for value in values:
+                    if not isinstance(value, str):
+                        fail(f"{relative}: cada item de '{key}' precisa ser texto.")
+                        continue
+                    normalized = normalize_taxonomy_term(value)
+                    taxonomy_terms[key].setdefault(normalized, set()).add(value)
+
+    for taxonomy, terms in taxonomy_terms.items():
+        for normalized, originals in terms.items():
+            if len(originals) > 1:
+                variants = ", ".join(sorted(originals))
+                fail(
+                    f"Taxonomia '{taxonomy}': termos duplicados após normalização "
+                    f"({variants} → {normalized})."
+                )
 
 
 class LinkCollector(HTMLParser):
