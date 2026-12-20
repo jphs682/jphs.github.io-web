@@ -54,6 +54,7 @@ def validate_front_matter() -> None:
         return
 
     required = ("title", "date", "description", "categories", "tags", "draft")
+    taxonomy_terms: dict[str, dict[str, set[str]]] = {"tags": {}, "categories": {}}
     now = datetime.now().astimezone()
 
     for path in posts:
@@ -121,20 +122,21 @@ def validate_front_matter() -> None:
                 fail(f"{relative}: '{key}' precisa ser uma lista YAML.")
                 continue
             if isinstance(values, list):
-                seen_terms: dict[str, str] = {}
                 for value in values:
                     if not isinstance(value, str):
                         fail(f"{relative}: cada item de '{key}' precisa ser texto.")
                         continue
                     normalized = normalize_taxonomy_term(value)
-                    previous = seen_terms.get(normalized)
-                    if previous is not None:
-                        fail(
-                            f"{relative}: taxonomia '{key}' contém termos duplicados "
-                            f"após normalização ({previous}, {value} → {normalized})."
-                        )
-                    else:
-                        seen_terms[normalized] = value
+                    taxonomy_terms[key].setdefault(normalized, set()).add(value)
+
+    for taxonomy, terms in taxonomy_terms.items():
+        for normalized, originals in terms.items():
+            if len(originals) > 1:
+                variants = ", ".join(sorted(originals))
+                fail(
+                    f"Taxonomia '{taxonomy}': termos duplicados após normalização "
+                    f"({variants} → {normalized})."
+                )
 
 
 class LinkCollector(HTMLParser):
