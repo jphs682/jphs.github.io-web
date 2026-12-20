@@ -9,7 +9,7 @@ tags:
   - Pong
   - história-dos-videogames
   - jogos-no-linux
-  - software livre
+  - software-livre
   - programação
 draft: false
 ---
