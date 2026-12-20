@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/jp-cybertech-header.svg" alt="jphs.github.io-web — identidade visual Cyber Tech" width="100%">
+</p>
+
 # Diário de um Computador
 
 Site pessoal de João Paulo: crônicas, estudos e descobertas sobre Linux, programação, sistemas, código aberto e tecnologia.
