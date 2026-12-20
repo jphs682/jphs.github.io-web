@@ -112,7 +112,7 @@ Algo dizendo:
 
 ---
 
-# O famoso PATH
+## O famoso PATH
 
 Entre todas as variáveis de ambiente, talvez nenhuma seja tão conhecida — e tão importante — quanto o `PATH`.
 
@@ -158,7 +158,7 @@ Mas o shell não sabe onde procurá-lo.
 
 ---
 
-# O HOME: a sua casa dentro do sistema
+## O HOME: a sua casa dentro do sistema
 
 Outra variável importante:
 
@@ -190,7 +190,7 @@ HOME=/home/joao
 
 ---
 
-# Quem sou eu?
+## Quem sou eu?
 
 O sistema também pode carregar informações sobre o usuário atual.
 
@@ -220,7 +220,7 @@ Essa informação pode ser importante para programas, scripts e sistemas de cont
 
 ---
 
-# E o shell?
+## E o shell?
 
 Quando você abre um terminal, existe um interpretador trabalhando por trás daquela tela.
 
@@ -250,7 +250,7 @@ E as variáveis de ambiente ajudam esse programa a entender o contexto.
 
 ---
 
-# O ambiente acompanha os processos
+## O ambiente acompanha os processos
 
 Aqui existe uma ideia fundamental para compreender variáveis de ambiente.
 
@@ -286,7 +286,7 @@ Um programa pode iniciar outro programa e transmitir informações através do a
 
 ---
 
-# Exportar ou não exportar?
+## Exportar ou não exportar?
 
 Existe uma diferença importante:
 
@@ -324,7 +324,7 @@ Mas uma grande diferença de comportamento.
 
 ---
 
-# Quando a variável desaparece?
+## Quando a variável desaparece?
 
 Uma das primeiras surpresas de quem está começando acontece quando fecha o terminal.
 
@@ -364,7 +364,7 @@ Podemos criar uma configuração temporária sem alterar permanentemente o siste
 
 ---
 
-# Mas eu quero que ela permaneça
+## Mas eu quero que ela permaneça
 
 Se queremos uma variável disponível em novas sessões, precisamos configurar o shell.
 
@@ -406,7 +406,7 @@ O usuário está dizendo ao ambiente:
 
 ---
 
-# Zsh conta outra história
+## Zsh conta outra história
 
 Quem utiliza Zsh normalmente encontra:
 
@@ -432,7 +432,7 @@ Mas a ideia permanece:
 
 ---
 
-# Variáveis também podem mudar o comportamento dos programas
+## Variáveis também podem mudar o comportamento dos programas
 
 E aqui as coisas ficam realmente interessantes.
 
@@ -469,7 +469,7 @@ Mas o comportamento que ela provoca pode ser completamente diferente.
 
 ---
 
-# E então chegaram as APIs
+## E então chegaram as APIs
 
 Hoje é muito comum trabalhar com serviços externos.
 
@@ -513,7 +513,7 @@ E essa separação é extremamente importante em desenvolvimento e operações.
 
 ---
 
-# Mas cuidado com segredos
+## Mas cuidado com segredos
 
 Aqui precisamos parar por um momento.
 
@@ -557,7 +557,7 @@ Mas:
 
 ---
 
-# O arquivo .env
+## O arquivo .env
 
 É comum encontrar projetos com arquivos como:
 
@@ -596,7 +596,7 @@ Se uma chave foi publicada, devemos considerá-la comprometida e providenciar su
 
 ---
 
-# Em produção, a conversa muda
+## Em produção, a conversa muda
 
 Em pequenos projetos, arquivos `.env` podem resolver boa parte das necessidades.
 
@@ -614,7 +614,7 @@ Mas o segredo pode ter vindo de um sistema especializado.
 
 ---
 
-# E quando queremos remover uma variável?
+## E quando queremos remover uma variável?
 
 Também é simples:
 
@@ -646,7 +646,7 @@ Tudo através de comandos relativamente simples.
 
 ---
 
-# Existem variáveis em todo lugar
+## Existem variáveis em todo lugar
 
 Quando começamos a prestar atenção, percebemos que as variáveis de ambiente aparecem em praticamente todos os lugares.
 
@@ -688,7 +688,7 @@ A mesma ideia atravessa várias camadas da computação.
 
 ---
 
-# Um pequeno experimento
+## Um pequeno experimento
 
 Podemos fazer uma experiência simples.
 
@@ -737,7 +737,7 @@ Mas contém uma ideia enorme.
 
 ---
 
-# Quando algo dá errado
+## Quando algo dá errado
 
 Variáveis de ambiente também aparecem entre os suspeitos quando um programa simplesmente não funciona.
 
@@ -787,7 +787,7 @@ Ela pode conter informações que você não gostaria de expor.
 
 ---
 
-# Comparando ambientes
+## Comparando ambientes
 
 Uma técnica interessante para investigar problemas é comparar ambientes.
 
@@ -816,7 +816,7 @@ Essa abordagem pode ajudar quando:
 
 ---
 
-# A variável invisível que explica tudo
+## A variável invisível que explica tudo
 
 Existe uma situação muito comum na vida de quem trabalha com sistemas.
 
@@ -848,7 +848,7 @@ Ele vive também do ambiente onde é executado.
 
 ---
 
-# O ambiente como parte da aplicação
+## O ambiente como parte da aplicação
 
 Durante muito tempo, quem está aprendendo programação pensa que uma aplicação é apenas:
 
@@ -878,7 +878,7 @@ Mas pode ser justamente a peça que liga todas essas partes.
 
 ---
 
-# A lição escondida no terminal
+## A lição escondida no terminal
 
 Talvez essa seja a parte mais interessante das variáveis de ambiente.
 
@@ -920,7 +920,7 @@ Mas alguém — ou alguma coisa — preparou aquele ambiente.
 
 ---
 
-# No fim, não são apenas variáveis
+## No fim, não são apenas variáveis
 
 Talvez chamar isso de “variáveis” faça parecer pequeno demais.
 
@@ -975,7 +975,7 @@ Ele começa a parecer uma máquina contando uma história.
 **Basta saber onde perguntar.**
 
 
-## 📚 Referências Essenciais
+### 📚 Referências Essenciais
 
 ### Documentação Oficial
 1. **GNU Bash Manual**  
