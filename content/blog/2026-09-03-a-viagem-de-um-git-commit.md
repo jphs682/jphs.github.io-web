@@ -11,7 +11,7 @@ tags:
 - staging
 - working-tree
 - remote
-- controle-de-versao
+- controle-de-versão
 draft: false
 ---
 
@@ -108,7 +108,7 @@ Agora alguma coisa mudou.
 
 ---
 
-# Primeira parada: Working Tree
+## Primeira parada: Working Tree
 
 Quando modificamos `main.py`, estamos trabalhando naquilo que o Git chama de **working tree**.
 
@@ -142,7 +142,7 @@ Mas o Git ainda não recebeu a ordem:
 
 ---
 
-# O Git está olhando, mas não está levando
+## O Git está olhando, mas não está levando
 
 Essa é uma maneira interessante de imaginar a situação.
 
@@ -196,7 +196,7 @@ Talvez não seja isso que queremos.
 
 ---
 
-# Segunda parada: Staging
+## Segunda parada: Staging
 
 Podemos escolher exatamente o arquivo que queremos preparar:
 
@@ -250,7 +250,7 @@ Ele significa:
 
 ---
 
-# Por que existe o staging?
+## Por que existe o staging?
 
 No começo, pode parecer burocracia.
 
@@ -292,7 +292,7 @@ O README e o experimento ficam de fora.
 
 ---
 
-# Podemos até escolher pedaços de um arquivo
+## Podemos até escolher pedaços de um arquivo
 
 E aqui o Git começa a ficar realmente interessante.
 
@@ -322,7 +322,7 @@ Podemos escolher **partes da alteração**.
 
 ---
 
-# Mas onde está o arquivo original?
+## Mas onde está o arquivo original?
 
 Uma dúvida comum é:
 
@@ -352,7 +352,7 @@ A mesma alteração passa a estar preparada para entrar no próximo commit.
 
 ---
 
-# Terceira parada: Commit
+## Terceira parada: Commit
 
 Agora chegou a hora.
 
@@ -398,7 +398,7 @@ Aquela alteração agora faz parte da história do repositório.
 
 ---
 
-# Um commit não é simplesmente um arquivo
+## Um commit não é simplesmente um arquivo
 
 Aqui existe outra ideia importante.
 
@@ -452,7 +452,7 @@ para voltar no tempo e entender como o projeto chegou ao estado atual.
 
 ---
 
-# O commit está no computador
+## O commit está no computador
 
 E aqui aparece uma coisa que costuma confundir quem está começando.
 
@@ -495,7 +495,7 @@ Ainda não chegamos ao remote.
 
 ---
 
-# Quarta parada: Remote
+## Quarta parada: Remote
 
 Agora imaginemos que nosso projeto esteja conectado a um servidor.
 
@@ -531,7 +531,7 @@ origin
 
 ---
 
-# A viagem continua com `push`
+## A viagem continua com `push`
 
 Agora temos:
 
@@ -557,7 +557,7 @@ O commit que existia somente no nosso computador passa a existir também no repo
 
 ---
 
-# `push` não é `commit`
+## `push` não é `commit`
 
 Essa diferença é fundamental.
 
@@ -625,7 +625,7 @@ A → B → C → D
 
 ---
 
-# E o caminho de volta?
+## E o caminho de volta?
 
 A viagem também pode acontecer no sentido contrário.
 
@@ -657,7 +657,7 @@ A história passa a acompanhar o remoto.
 
 ---
 
-# O mapa completo
+## O mapa completo
 
 Depois de algum tempo, aquela pequena sequência de comandos começa a fazer sentido:
 
@@ -693,7 +693,7 @@ E cada parada tem uma função.
 
 ---
 
-# Vamos fazer a viagem completa
+## Vamos fazer a viagem completa
 
 Agora podemos simular tudo.
 
@@ -770,7 +770,7 @@ A viagem terminou.
 
 ---
 
-# Mas e se eu fizer `git add .`?
+## Mas e se eu fizer `git add .`?
 
 Essa é provavelmente uma das perguntas mais importantes.
 
@@ -818,7 +818,7 @@ e decidir exatamente o que deve entrar no commit.
 
 ---
 
-# Um bom commit conta uma história
+## Um bom commit conta uma história
 
 Essa talvez seja a parte mais importante de todas.
 
@@ -870,7 +870,7 @@ deve conseguir entender a história do projeto.
 
 ---
 
-# O erro de pensar que Git é uma pasta mágica
+## O erro de pensar que Git é uma pasta mágica
 
 No começo, Git pode parecer uma espécie de pasta invisível que guarda versões.
 
@@ -900,7 +900,7 @@ E cada comando tem uma responsabilidade diferente.
 
 ---
 
-# Uma analogia simples
+## Uma analogia simples
 
 Imagine uma biblioteca.
 
@@ -942,7 +942,7 @@ Remote
 
 ---
 
-# No fim, o segredo está no caminho
+## No fim, o segredo está no caminho
 
 Quando você entende essa viagem, vários comandos deixam de parecer mágicos.
 
