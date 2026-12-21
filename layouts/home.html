@@ -12,33 +12,23 @@
           <section class="home-hero" aria-labelledby="home-title">
             <p class="home-eyebrow">Tecnologia · conhecimento · curiosidade</p>
             <h1 id="home-title">{{ .Title | default site.Title }}</h1>
-            <div class="home-intro">
-              {{ .Content }}
-            </div>
+            <div class="home-intro">{{ .Content }}</div>
           </section>
-
           {{- $categories := site.Taxonomies.categories.ByCount -}}
           {{- with $categories }}
             <section aria-labelledby="categories-title">
               <div class="home-section-heading">
-                <div>
-                  <h2 id="categories-title">Temas</h2>
-                </div>
+                <h2 id="categories-title">Temas</h2>
               </div>
               {{ partial "custom/category-chips.html" (dict "terms" $categories "label" "Temas do diário") }}
-        </nav>
             </section>
           {{- end }}
-
           {{- if gt (len $pages) 0 }}
             <section class="home-publications" aria-labelledby="recent-title">
               <div class="home-section-heading">
-                <div>
-                  <h2 id="recent-title">Publicações</h2>
-                </div>
+                <h2 id="recent-title">Publicações</h2>
               </div>
               {{ partial "custom/article-archive.html" (dict "pages" $pages) }}
-    {{- end }}
             </section>
           {{- end }}
         </div>
