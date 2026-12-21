@@ -1,0 +1,11 @@
+{{- $terms := .terms -}}
+<nav class="home-category-list" aria-label="{{ .label | default "Temas" }}">
+  {{- range $terms }}
+    {{- if gt .Count 0 }}
+      <a class="home-category-chip" href="{{ .Page.RelPermalink }}">
+        <span>{{ .Page.LinkTitle }}</span>
+        <span class="home-category-count">{{ .Count }}</span>
+      </a>
+    {{- end }}
+  {{- end }}
+</nav>

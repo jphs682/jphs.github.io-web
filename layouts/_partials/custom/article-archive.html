@@ -1,0 +1,22 @@
+{{- $pages := .pages.ByDate.Reverse -}}
+{{- if gt (len $pages) 0 }}
+  <div class="home-publications">
+    {{- range $pages.GroupByDate "2006" }}
+      <section class="home-year-group" aria-labelledby="year-{{ .Key }}">
+        <h3 id="year-{{ .Key }}" class="home-year-heading">{{ .Key }}</h3>
+        <ul class="home-article-list">
+          {{- range .Pages }}
+            <li class="home-article-row">
+              <span class="home-article-date">{{ .Date | time.Format "02/01" }}</span>
+              <div class="home-article-main">
+                <h4><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h4>
+                <p class="home-article-description">{{ partial "utils/page-description" . }}</p>
+              </div>
+              <span class="home-article-reading-time">{{ .ReadingTime }} min</span>
+            </li>
+          {{- end }}
+        </ul>
+      </section>
+    {{- end }}
+  </div>
+{{- end }}
