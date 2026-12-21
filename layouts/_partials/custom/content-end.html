@@ -16,24 +16,24 @@
     <h2 id="reading-related-title">Mais leituras do diário</h2>
   </div>
 
-  <div class="reading-related__grid">
+  <ul class="reading-related__list">
     {{- range $related }}
-      <article class="reading-related__card">
-        <p class="reading-related__date">{{ partial "utils/format-date" .Date }}</p>
-        <h3><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
-        <p class="reading-related__description">
-          {{- with .Description -}}
-            {{ . }}
-          {{- else -}}
-            {{ .Summary | plainify | truncate 150 }}
-          {{- end -}}
-        </p>
-        <a class="reading-related__link" href="{{ .RelPermalink }}" aria-label="{{ printf "Ler artigo: %s" .LinkTitle }}">
-          Ler artigo <span aria-hidden="true">→</span>
-        </a>
-      </article>
+      <li class="reading-related__item">
+        <span class="reading-related__date">{{ partial "utils/format-date" .Date }}</span>
+        <div class="reading-related__body">
+          <h3><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3>
+          <p class="reading-related__description">
+            {{- with .Description -}}
+              {{ . }}
+            {{- else -}}
+              {{ .Summary | plainify | truncate 150 }}
+            {{- end -}}
+          </p>
+        </div>
+        <a class="reading-related__link" href="{{ .RelPermalink }}" aria-label="{{ printf "Ler artigo: %s" .LinkTitle }}">Ler <span aria-hidden="true">→</span></a>
+      </li>
     {{- end }}
-  </div>
+  </ul>
 </section>
 {{- end }}
 
