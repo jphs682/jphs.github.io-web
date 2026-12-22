@@ -50,27 +50,7 @@ Depois de criar o pacote, vale dar uma olhada no que foi incluído, sem precisar
 tar -tzf backup-2026.tar.gz
 ```
 
-## Conferindo com `sha256sum`
-
-Ter todos os arquivos reunidos é um bom começo, mas ainda falta conferir se o pacote continua íntegro depois de ser copiado. Afinal, um arquivo pode ser copiado pela metade ou se corromper em um pendrive cansado.
-
-É aqui que entra o [hash]({{< relref "2026-09-18-hash-nao-e-criptografia.md" >}}), que funciona como uma espécie de impressão digital do arquivo:
-
-```bash
-sha256sum backup-2026.tar.gz > backup-2026.tar.gz.sha256
-```
-
-Depois de copiar os dois arquivos para outro lugar, entre nessa pasta e confira:
-
-```bash
-sha256sum -c backup-2026.tar.gz.sha256
-```
-
-Se aparecer `OK` (ou `SUCESSO`, dependendo do idioma do sistema), a cópia chegou igual. Isso detecta corrupção, mas não protege contra alguém mal-intencionado, que poderia trocar o arquivo e o hash juntos.
-
 ## Protegendo com GPG
-
-A integridade está conferida. Mas existe outra preocupação: quem encontrar esse backup consegue abrir seu conteúdo?
 
 Um pendrive cabe no bolso, e por isso mesmo some com facilidade. Se o backup tiver algo pessoal, ele precisa ser criptografado:
 
@@ -78,11 +58,29 @@ Um pendrive cabe no bolso, e por isso mesmo some com facilidade. Se o backup tiv
 gpg --symmetric --cipher-algo AES256 backup-2026.tar.gz
 ```
 
-O GPG pede uma senha e cria o arquivo `backup-2026.tar.gz.gpg`. É esse que deve ir para o pendrive ou para a nuvem. O original sem criptografia continua no disco, então apague-o quando não precisar mais.
+O GPG pede uma senha e cria o arquivo `backup-2026.tar.gz.gpg`. É esse arquivo criptografado que deve ir para o pendrive ou para a nuvem. O original sem criptografia continua no disco, então apague-o quando não precisar mais.
 
 Aqui usamos uma senha só (criptografia simétrica). No artigo sobre [GPG]({{< relref "2024-12-05-criptografia-gpg.md" >}}) aparece o outro caminho, com chave pública e privada.
 
 Um aviso importante: **se a senha for esquecida, o backup está perdido.** Guarde-a em um gerenciador de senhas, fora do computador que está sendo copiado.
+
+Agora que o pacote está protegido, falta conferir se o arquivo que realmente será guardado chegou íntegro. É nele — e não no pacote original sem criptografia — que vamos calcular o hash.
+
+## Conferindo com `sha256sum`
+
+O hash funciona como uma espécie de impressão digital do arquivo. Neste caso, vamos calculá-lo sobre o arquivo `.gpg`, que é a cópia criptografada que será levada para o pendrive:
+
+```bash
+sha256sum backup-2026.tar.gz.gpg > backup-2026.tar.gz.gpg.sha256
+```
+
+Depois de copiar os dois arquivos para outro lugar, entre nessa pasta e confira:
+
+```bash
+sha256sum -c backup-2026.tar.gz.gpg.sha256
+```
+
+Se aparecer `OK` (ou `SUCESSO`, dependendo do idioma do sistema), a cópia chegou igual. Isso detecta corrupção, mas não protege contra alguém mal-intencionado, que poderia trocar o arquivo e o hash juntos.
 
 ## Um script para não depender da memória
 
@@ -105,7 +103,8 @@ export GPG_TTY="$(tty)"
 
 # O tar entrega os dados direto ao GPG: nada fica sem criptografia no destino
 tar -C "$HOME" -czf - "${ORIGEM[@]}" |
-  gpg --symmetric --cipher-algo AES256 --output "$DESTINO/$NOME"
+  gpg --symmetric --cipher-algo AES256 --output "$DESTINO/$NOME.parcial"
+mv "$DESTINO/$NOME.parcial" "$DESTINO/$NOME"
 
 (cd "$DESTINO" && sha256sum "$NOME" > "$NOME.sha256")
 
