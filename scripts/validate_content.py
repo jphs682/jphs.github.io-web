@@ -111,7 +111,7 @@ def validate_front_matter() -> None:
                 else:
                     is_future = parsed_date > now.date()
                 if is_future:
-                    fail(f"{relative}: artigo publicado (draft: false) possui data futura.")
+                    print(f"::warning::{relative}: artigo agendado, ainda não será publicado.")
 
         if "draft" in data and not isinstance(data["draft"], bool):
             fail(f"{relative}: 'draft' precisa ser true ou false.")
